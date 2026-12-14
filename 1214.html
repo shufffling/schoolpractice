@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>1214-宇宙射擊遊戲</title>
+        <style>
+            #universe {
+                width: 800px;
+                height: 800px;
+                background: url(bg_stars.jpg);
+                animation: star_falls 1s linear infinite;
+            }
+            @keyframes star_falls {
+                0%{background-position-y: 0px;}
+                100%{background-position-y: 216px;}
+            }
+            #ship{
+                width: 40px;
+                height: 60px;
+                background: url(ship.png);
+                background-size: 40px 60px;
+                position: absolute;
+                top:740px;
+                left: 380px;
+            }
+            .bullet{
+                width: 4px;
+                height: 6px;
+                background-color: red;
+                border-radius: 50% 50% 0 0;
+                position: absolute;
+            }
+            .ufo{
+                width: 60px;
+                height: 40px;
+                background: url(ufo.png);
+                background-size: 60px 40px;
+                position: absolute;
+            }
+        </style>
+        <script>
+            let ship,game={};
+            function getElm(id){
+                return document.getElementById(id);
+            }
+            function bullet_move(b){
+                if(b.pos.y>0){
+
+                }
+            }
+            function shoot(){
+                let b=document.createElement("div");
+                b.className="bullet";
+                b.pos={x:ship.pos.x+18,y:ship.pos.y-6};
+                b.move=setInterval(bullet_move,10,b);
+                getElm("universe").appendChild(b);
+                setPos(b);
+            }
+            function setPos(obj){
+                obj.style.left=`${obj.pos.x}px`;
+                obj.style.top=`${obj.pos.y}px`;
+            }
+            function ship_move(){
+                if(ship.direct.ArrowUp){
+                     ship.pos.y = Math.max(0,ship.pos.y - 1);
+                } else if(ship.direct.ArrowDown){
+                     ship.pos.y = Math.min(800-60,ship.pos.y + 1);
+                } else if(ship.direct.ArrowLeft){
+                    ship.pos.x = Math.max(0,ship.pos.x - 1);
+                } else if(ship.direct.ArrowRight){
+                    ship.pos.x = Math.min(800-40,ship.pos.x + 1);
+                }
+                setPos(ship);
+            }
+            function mykeydown(ev){
+             ev.preventDefault();
+            if(Object.keys(ship.direct).includes(ev.key)){
+                ship.direct[ev.key]=1;
+            }else if(ev.key==""){
+                shoot();
+            }}
+            function mykeyup(ev){
+                ev.preventDefault();
+                if(Object.keys(ship.direct).includes(ev.key)){
+                ship.direct[ev.key]=0;
+            }}
+            function game_init(){
+                ship=getElm("ship");
+                ship.pos={x:380, y:740};
+                ship.direct={ArrowUp:0,ArrowDown:0,ArrowLeft:0,ArrowRight:0};
+                setInterval(ship_move,1);
+            }
+            window.addEventListener("load",game_init);
+            window.addEventListener("keydown",game_init);
+            window.addEventListener("keyup",game_init);
+        </script>
+    </head>
+    <body>
+        <div id="universe">
+            <div id="ship"></div>
+            <div class="ufo"></div>
+            <div class="bullet"></div>
+        </div>
+    </body>
+</html>
