@@ -1,0 +1,49 @@
+<DOCTYPE html>
+<html>
+<head>
+    <title>RestaurantGame</title>
+<style>
+    #game{
+        width: 1000px;
+        height: 700px;
+        background: url(maple-wood-2k.jpg);
+
+    }
+    #topbar{
+        width: 130px;
+        height: 25px;
+        border: solid 1px black;
+    }
+    #bar{
+        width: 1000px;
+        height: 120px;
+        background: url(brushed-stainless-steel-2k.jpg);
+        position: absolute;
+        top: 250px;
+    };
+    .food-item {
+        width: 100px;
+        height: 100px;
+    }
+</style>
+<script></script>
+</head>
+<body>
+    <div id="game">
+        <div id="topbar">賺取金錢：</div><!--左上顯示賺取金錢數-->
+        <div id="bar"></div><!--中間吧檯-->
+        <div id="food"><!--食材-->
+            <img src="congerdesign-salmon-3139390_1920.jpg" class="food-item">
+            <button>高麗菜</button>
+            <button>米飯</button>
+            <button>雞蛋</button>
+        </div>
+        <div id="cooking"><!--烹調方式-->
+            <button>煮</button>
+            <button>炒</button>
+            <button>煎</button>
+            <button>烤</button>
+        </div>
+    </div>
+</body>
+</html>
