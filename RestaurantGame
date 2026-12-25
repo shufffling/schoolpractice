@@ -1,4 +1,4 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <title>RestaurantGame</title>
@@ -6,7 +6,7 @@
     #game{
         width: 1000px;
         height: 700px;
-        background: url();
+        background: url(floor.png);
 
     }
     #topbar{
@@ -17,11 +17,11 @@
     #bar{
         width: 1000px;
         height: 120px;
-        background: url();
+        background: url(bar.png);
         position: absolute;
         top: 250px;
     };
-    .food-item {
+    #food {
         width: 100px;
         height: 100px;
     }
@@ -33,10 +33,10 @@
         <div id="topbar">賺取金錢：</div><!--左上顯示賺取金錢數-->
         <div id="bar"></div><!--中間吧檯-->
         <div id="food"><!--食材-->
-            <img>
-            <button>高麗菜</button>
-            <button>米飯</button>
-            <button>雞蛋</button>
+			<img src="fish.png" alt="魚肉"></img>
+			<img src="fish.png" alt="高麗菜"></img>
+			<img src="fish.png" alt="米飯"></img>
+			<img src="fish.png" alt="雞蛋"></img>
         </div>
         <div id="cooking"><!--烹調方式-->
             <button>煮</button>
