@@ -5,7 +5,7 @@
     <title>RestaurantGame</title>
 <style>
     #game{
-        width: 1000px;
+        width: 1152px;
         height: 700px;
         background: url(floor.png);
 
@@ -14,19 +14,27 @@
         width: 130px;
         height: 25px;
         border: solid 1px black;
-        position: absolute;
-        left:0px;
+        background-color: lightblue;
     }
     #bar{
-        width: 1000px;
-        height: 120px;
+        width:1152px;
+        height:160px;
         background: url(bar.png);
         position: absolute;
         top: 250px;
     }
     #food {
-        width: 100px;
-        height: 100px;
+        position: absolute;
+        top:410px;
+        display: flex;
+        gap: 10px;
+    }
+    #cooking{
+        width: 80px;
+        height: 80px;
+        position: absolute;
+        top:410px;
+        left: 300px;
     }
 </style>
 <script></script>
@@ -35,17 +43,19 @@
     <div id="game">
         <div id="money">賺取金錢：</div><!--右上顯示賺取金錢數-->
         <div id="bar"></div><!--中間吧檯-->
-        <div id="food"><!--食材-->
-			<img src="fish.png" alt="魚肉"><img>
-			<img src="fish.png" alt="高麗菜"><img>
-			<img src="fish.png" alt="米飯"><img>
-			<img src="fish.png" alt="雞蛋"><img>
+        <div id="food"><!-- data-* (可自訂):把程式要用的代號藏在 * 裡| role:告訴輔助工具這是什麼--> 
+            <!--tabindex="0":讓img可用Tab鍵聚焦(純滑鼠可拿掉)| aria-pressed：代表選取狀態（需由 JS 同步切換 "true"/"false"-->
+            <img src="fish.png" alt="魚肉" class="food-item" data-food="fish" role="button" tabindex="0" aria-pressed="false">
+            <img src="cabbage.png" alt="高麗菜" class="food-item" data-food="cabbage" role="button" tabindex="0" aria-pressed="false">
+            <img src="rice.png" alt="米飯" class="food-item" data-food="rice" role="button" tabindex="0" aria-pressed="false">
+            <img src="egg.png" alt="雞蛋" class="food-item" data-food="egg" role="button" tabindex="0" aria-pressed="false">
         </div>
-        <div id="cooking"><!--烹調方式-->
-            <button>煮</button>
-            <button>炒</button>
-            <button>煎</button>
-            <button>烤</button>
+        <div id="cooking"><!--type:防我這種呆呆誤觸-->
+            <button type="button" class="cook-way" data-method="boil">煮</button>
+            <button type="button" class="cook-way" data-method="saute">炒</button>
+            <button type="button" class="cook-way" data-method="fry">煎</button>
+            <button type="button" class="cook-way" data-method="bake">烤</button>
+            <button type="button" id="submit-cook">送出</button>
         </div>
     </div>
 </body>
